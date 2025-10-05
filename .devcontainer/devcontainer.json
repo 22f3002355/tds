@@ -1,0 +1,23 @@
+{
+  "name": "ga2-1b9933",
+  // Use a base image that supports features
+  "image": "mcr.microsoft.com/devcontainers/universal:latest",
+
+  "features": {
+    // Uses the ghcr.io/devcontainers/features/python:1 feature
+    "ghcr.io/devcontainers/features/python:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      // Installs VS Code extensions
+      "extensions": [
+        "astral-sh.uv",
+        "ms-python.python"
+      ]
+    }
+  },
+
+  // Runs a postCreateCommand that primes dependencies
+  "postCreateCommand": "uv pip install fastapi"
+}
